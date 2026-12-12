@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- עיצוב מסך א'. נטען ב-MainActivity עם setContentView -->
+
+<!-- fitsSystemWindows: התוכן לא נכנס מתחת לשורת השעון והסוללה -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:layout_margin="16dp">
+
+    <!-- כותרת -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="יצירת הזמנה לאירוע"
+        android:textSize="22sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- שם האירוע -->
+    <EditText
+        android:id="@+id/etEventName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="שם האירוע"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- מיקום -->
+    <EditText
+        android:id="@+id/etLocation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="מיקום / כתובת"
+        android:autofillHints="postalAddress"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/etEventName"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- מספר משתתפים: מקלדת מספרים -->
+    <EditText
+        android:id="@+id/etGuestsCount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="מספר משתתפים"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        app:layout_constraintTop_toBottomOf="@id/etLocation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- טלפון המארגן: מקלדת טלפון -->
+    <EditText
+        android:id="@+id/etOrganizerPhone"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="טלפון המארגן"
+        android:autofillHints="phone"
+        android:inputType="phone"
+        app:layout_constraintTop_toBottomOf="@id/etGuestsCount"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- קטגוריה: אפשר לבחור רק אחת -->
+    <RadioGroup
+        android:id="@+id/rgCategory"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/etOrganizerPhone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- מסיבה: מסומן מראש -->
+        <RadioButton
+            android:id="@+id/rbParty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="מסיבה 🎉" />
+
+        <RadioButton
+            android:id="@+id/rbSports"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ספורט ⚽" />
+
+        <RadioButton
+            android:id="@+id/rbGaming"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="גיימינג 🎮" />
+    </RadioGroup>
+
+    <!-- כיבוד קל: כן או לא -->
+    <CheckBox
+        android:id="@+id/cbRefreshments"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="כיבוד קל"
+        app:layout_constraintTop_toBottomOf="@id/rgCategory"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- מעבר למסך ב'. הלחיצה מוגדרת ב-Java -->
+    <Button
+        android:id="@+id/btnCreateTicket"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="הפק כרטיס הזמנה ➡️"
+        app:layout_constraintTop_toBottomOf="@id/cbRefreshments"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

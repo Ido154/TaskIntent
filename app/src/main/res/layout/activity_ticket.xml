@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- עיצוב מסך ב'. נטען ב-TicketActivity עם setContentView -->
+<!-- אותו מילון כמו ב-activity_main.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:layout_margin="16dp">
+
+    <!-- הכרטיס. הטקסט והצבע נקבעים ב-Java -->
+    <TextView
+        android:id="@+id/tvTicketSummary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:textSize="18sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- הכפתורים מסודרים אחד מתחת לשני. הפעולות מוגדרות ב-Java -->
+
+    <!-- מפה -->
+    <Button
+        android:id="@+id/btnOpenMap"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="🗺️ פתיחת מפה"
+        app:layout_constraintTop_toBottomOf="@id/tvTicketSummary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- חיוג -->
+    <Button
+        android:id="@+id/btnCallOrganizer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="📞 חיוג למארגן"
+        app:layout_constraintTop_toBottomOf="@id/btnOpenMap"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- SMS -->
+    <Button
+        android:id="@+id/btnSendSms"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="💬 שליחת SMS למארגן"
+        app:layout_constraintTop_toBottomOf="@id/btnCallOrganizer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- שיתוף -->
+    <Button
+        android:id="@+id/btnShareInvite"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="📤 שיתוף ההזמנה"
+        app:layout_constraintTop_toBottomOf="@id/btnSendSms"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- חזרה -->
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="חזרה"
+        app:layout_constraintTop_toBottomOf="@id/btnShareInvite"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

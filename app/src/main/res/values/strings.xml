@@ -1,0 +1,4 @@
+<!-- שם האפליקציה, מוצג מתחת לאייקון. שאר הטקסטים כתובים ישירות בקבצי העיצוב -->
+<resources>
+    <string name="app_name">TaskIntent</string>
+</resources>

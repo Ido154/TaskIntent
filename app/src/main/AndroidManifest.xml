@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- המניפסט: רושם לאנדרואיד אילו מסכים יש באפליקציה ואיך מותר לפתוח אותם -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- הגדרות כלליות: אייקון, שם, תמיכה בעברית ועיצוב -->
+    <!-- theme: עיצוב בלי פס עליון, כדי שלא יסתיר את הכותרת -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        tools:targetApi="31">
+
+        <!-- מסך א'. exported="true": אפשר לפתוח אותו מבחוץ -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <!-- המסך שנפתח כשלוחצים על האייקון -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- בונוס: האפליקציה מופיעה ברשימת "שתף" כשמשתפים טקסט -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- מסך ב'. בלי הרישום הזה המעבר אליו קורס -->
+        <!-- exported="false": רק האפליקציה שלנו פותחת אותו -->
+        <activity
+            android:name=".TicketActivity"
+            android:exported="false" />
+
+    </application>
+</manifest>
